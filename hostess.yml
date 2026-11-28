@@ -18,7 +18,8 @@ services:
       AGENT_TRACER_TOKEN: ${secret:AGENT_TRACER_TOKEN}
       PORT: "3000"
       INGEST_PORT: "3001"
-      VIEW_AUTH: none
+      VIEW_AUTH: password
+      VIEW_PASSWORD: ${secret:VIEW_PASSWORD}
     depends_on:
       - mongo
 
