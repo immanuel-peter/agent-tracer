@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Tracer · Sign in</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--bg:#181818;--raise:#212121;--edge:#2C2C2C;--ink:#ECECEC;--muted:#8A8A8A;--accent:#6E9BFF;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans)}
+form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0 0 6px;font-size:24px;font-weight:600;letter-spacing:-.02em;text-align:center}
+input{padding:12px 16px;border-radius:14px;background:var(--raise);border:1px solid var(--edge);color:var(--ink);font:15px var(--sans);outline:none}
+input:focus-visible{border-color:var(--accent)}
+button{padding:12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 15px var(--sans);cursor:pointer}
+.err{margin:0;color:#FF8A80;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<form method="post" action="/login">
+  <h1>Agent Tracer</h1>
+  __ERROR__
+  <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus required>
+  <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
