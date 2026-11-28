@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { zstdDecompressSync } from 'node:zlib';
 import type { Item, Turn, Usage } from '../types.js';
 
 export const HOME = homedir();
@@ -81,7 +82,8 @@ export function finish(turns: Draft[], stat: (t: Draft) => string): Turn[] {
 
 export function readJsonl(file: string): Json[] {
   const out: Json[] = [];
-  for (const line of readFileSync(file, 'utf8').split('\n')) {
+  const raw = readFileSync(file);
+  for (const line of (file.endsWith('.zst') ? zstdDecompressSync(raw) : raw).toString('utf8').split('\n')) {
     if (!line) continue;
     try { out.push(JSON.parse(line)); } catch {}
   }

@@ -55,8 +55,8 @@ export function candidates(): Candidate[] {
   }
   const rows = db.prepare("select id, title, cwd, updated_at, rollout_path from threads where source in ('cli','vscode','exec')").all() as any[];
   db.close();
-  return rows.filter(r => r.rollout_path && existsSync(r.rollout_path)).map(r => ({
-    harness: 'codex' as const, id: r.id, updated: toMs(r.updated_at),
-    load: () => load(r.id, names.get(r.id) || r.title, r.cwd, r.updated_at, r.rollout_path),
-  }));
+  return rows.flatMap(r => {
+    const path = [r.rollout_path, `${r.rollout_path}.zst`].find(p => r.rollout_path && existsSync(p));
+    return path ? [{ harness: 'codex' as const, id: r.id, updated: toMs(r.updated_at), load: () => load(r.id, names.get(r.id) || r.title, r.cwd, r.updated_at, path) }] : [];
+  });
 }
