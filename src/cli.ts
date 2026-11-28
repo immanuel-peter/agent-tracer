@@ -62,7 +62,7 @@ function* sessions(cs: Candidate[], need: (c: Candidate) => boolean): Generator<
     try { s = c.load(); } catch (e) { log(`skip ${c.harness}/${c.id}: ${(e as Error).message}`); continue; }
     if (!s) continue;
     taken[c.harness] = (taken[c.harness] ?? 0) + 1;
-    yield redact({ ...s, updated: c.updated, machine });
+    yield redact({ ...s, title: s.title || 'Untitled', updated: c.updated, machine });
   }
 }
 

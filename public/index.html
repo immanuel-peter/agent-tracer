@@ -230,7 +230,7 @@ async function turns(k, id) {
   if (seq !== nav) return;
   if (!s) return sessions(k);
   setAccent(k);
-  document.title = s.title.replace(/\s+/g, ' ');
+  document.title = (s.title || '').replace(/\s+/g, ' ');
   let h = `<header class="bar">
       <a class="back" href="#/${k}">${ICON.back}<span class="mark">${logo(k, 16, false)}</span>${NAMES[k]}</a>
       <div class="title">${titleHtml(s.title)}</div>
