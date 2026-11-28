@@ -1,0 +1,29 @@
+name: Deploy to Hostess
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - public/**
+      - bin/**
+      - package.json
+      - package-lock.json
+      - tsconfig.json
+      - Dockerfile
+      - hostess.yml
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+concurrency:
+  group: hostess-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: howl-cloud/setup-hostess@v1
+      - run: hostess validate
+      - run: hostess deploy --env production --no-interactive --token ${{ secrets.HOSTESS_TOKEN }}
